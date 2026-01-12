@@ -1,0 +1,189 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --text-color: #ffffff;
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-family);
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('background.jpg') center/cover no-repeat;
+    z-index: -1;
+}
+
+/* Dark Overlay */
+.bg-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    /* 25% black overlay */
+    backdrop-filter: blur(0px);
+    /* Optional: slight blur to background for focus? User didn't ask for BG blur, only button backdrop blur. */
+}
+
+/* Button Construction */
+.liquid-glass-btn {
+    position: relative;
+    padding: 24px 72px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    /* Stronger top light */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 100px;
+    backdrop-filter: blur(12px);
+    /* Slightly reduced blur for "clearer" glass feel */
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.2),
+        /* Softer ambient */
+        inset 0 4px 10px rgba(255, 255, 255, 0.4),
+        /* Top specular highlight */
+        inset 0 -4px 10px rgba(0, 0, 0, 0.05),
+        /* Bottom depth */
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    /* Inner glow */
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    z-index: 1;
+}
+
+/* Glass Gloss / Specular Reflection */
+.liquid-glass-btn::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 10%;
+    width: 80%;
+    height: 40%;
+    border-radius: 100px;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.4) 0%,
+            rgba(255, 255, 255, 0.05) 100%);
+    opacity: 0.8;
+    filter: blur(4px);
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+/* Text Protection */
+.liquid-glass-btn span {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to bottom, #fff, #e0e0e0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* Liquid Shine Effect - intensified */
+.shine {
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(105deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.8) 45%,
+            /* Brighter shine */
+            rgba(255, 255, 255, 1) 50%,
+            rgba(255, 255, 255, 0.8) 55%,
+            transparent 70%);
+    transform: skewX(-20deg) rotate(10deg);
+    transition: none;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(8px);
+    mix-blend-mode: overlay;
+}
+
+/* Interactive States */
+.liquid-glass-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    /* Float up slighty */
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.1));
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        /* Lifted shadow */
+        inset 0 6px 15px rgba(255, 255, 255, 0.6),
+        /* Stronger highlight */
+        inset 0 -6px 15px rgba(0, 0, 0, 0.2),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.liquid-glass-btn:hover::before {
+    opacity: 1;
+    filter: blur(2px);
+    /* Sharpen reflection on hover */
+}
+
+/* The liquid flow animation on hover */
+.liquid-glass-btn:hover .shine {
+    animation: flow 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes flow {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Click/Active State - squish bubble */
+.liquid-glass-btn:active {
+    transform: scale(0.95) translateY(0);
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 4px 10px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+    transition-duration: 0.1s;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .liquid-glass-btn {
+        padding: 20px 56px;
+        font-size: 1.25rem;
+    }
+}
